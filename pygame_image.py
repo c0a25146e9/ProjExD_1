@@ -21,16 +21,18 @@ def main():
             if event.type == pg.QUIT: return
 
         key_lst = pg.key.get_pressed() # 練習10-3:すべてのキーの押下状態の取得
-        if key_lst[pg.K_UP]: # 上矢印キーが押されたら
-            kk_rct.move_ip((0, -1))
-        if key_lst[pg.K_DOWN]: # 下矢印キーが押されたら
-            kk_rct.move_ip((0, +1))
+        movex = -1 # 演習課題2
+        movey = 0 # 演習課題2
         if key_lst[pg.K_LEFT]: # 左矢印キーが押されたら
-            kk_rct.move_ip((-1, 0))
-        if key_lst[pg.K_RIGHT]: # 右矢印キーが押されたら
-            kk_rct.move_ip((+1, 0))
+            movex = -2
+        elif key_lst[pg.K_RIGHT]: # 右矢印キーが押されたら
+            movex = +1
+        elif key_lst[pg.K_UP]: # 上矢印キーが押されたら
+            movey = -1
+        elif key_lst[pg.K_DOWN]: # 下矢印キーが押されたら
+            movey = +1
+        kk_rct.move_ip((movex, movey)) # 演習課題1 演習課題2
         
-        kk_rct.move_ip((-1, 0)) # 演習課題1
         x = tmr%3200 # 練習9
         screen.blit(bg_img, [-x, 0]) # 練習2
         screen.blit(bg_img2, [-x+1600, 0]) # 練習7 練習8
